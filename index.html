@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evidencia: GA11-220501098-AA2-EV02 - Informe de Experiencias Aprendidas</title>
+  <!-- Chosen Palette: SENA Institucional -->
+  <!-- Application Structure Plan: Se reutiliza la estructura de "landing page" (SPA) de evidencias anteriores. Esta evidencia se enfoca en "socializar" las lecciones aprendidas (Bitácora). La estructura incluye Portada, Introducción (enfocada en la importancia de la bitácora), la Bitácora como sección principal, y Conclusiones sobre el aprendizaje. -->
+  <!-- Visualization & Content Choices:
+      - Portada, Navegación, Introducción, Conclusiones: Se adaptan los textos para enfocarse en la EV02 y la "socialización de experiencias".
+      - Bitácora de Lecciones Aprendidas: Es la sección principal. Utiliza "cards" para detallar cada lección (Proceso, Hallazgo/Defecto, Lección/Buena Práctica) extraída de la bitácora EV04. Se eliminaron los placeholders de imágenes por solicitud. Goal: Informar (Socializar experiencias).
+  -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <!-- Carga de Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Carga de Fuente (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --sena-green: #39A900;
+      --sena-dark: #00304D;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f4f6f8;
+    }
+    .nav-link.active {
+      background-color: var(--sena-green);
+      color: white;
+      font-weight: 600;
+    }
+    /* Estilo para las tarjetas de bitácora/informe */
+    .informe-card {
+      background-color: white;
+      border-radius: 0.75rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+      padding: 1.5rem;
+      border-left: 4px solid var(--sena-dark);
+    }
+    .informe-card h3 {
+      color: var(--sena-dark);
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .informe-card .tag {
+      display: inline-block;
+      background-color: #e0e7ff;
+      color: #3730a3;
+      border-radius: 9999px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-right: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .main-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    section {
+      padding-top: 5rem;
+      padding-bottom: 2rem;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+<!-- Barra de Navegación Fija -->
+<nav class="fixed top-0 left-0 right-0 bg-white shadow-md z-50">
+  <div class="main-container flex justify-between items-center h-16">
+    <div class="flex items-center space-x-2">
+      <span class="w-10 h-10 bg-[--sena-green] rounded-full flex items-center justify-center text-white font-bold text-sm">S</span>
+      <span class="font-bold text-lg text-[--sena-dark]">Informe de Experiencias (EV02)</span>
+    </div>
+    <div class="hidden md:flex space-x-1">
+      <a href="#inicio" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-200">Inicio</a>
+      <a href="#introduccion" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-200">Introducción</a>
+      <a href="#informe" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-200">Informe de Experiencias</a>
+      <a href="#conclusiones" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-200">Conclusiones</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Contenido Principal -->
+<main class="main-container">
+
+  <!-- Sección 1: Portada (Inicio) -->
+  <section id="inicio" class="min-h-screen flex items-center justify-center text-center">
+    <div class="w-full">
+      <div class="bg-white p-8 rounded-lg shadow-xl">
+        <span class="text-sm font-semibold text-[--sena-green] tracking-widest uppercase">Evidencia de Producto</span>
+        <h1 class="text-3xl md:text-5xl font-bold text-[--sena-dark] mt-4 mb-2">GA11-220501098-AA2-EV02</h1>
+        <p class="text-xl md:text-2xl text-gray-600 mb-8">Informe de las experiencias aprendidas en el proceso de verificación del software</p>
+
+        <div class="text-left w-full max-w-md mx-auto space-y-2 text-gray-700">
+          <p><strong>Aprendiz:</strong> sebastian sanchez ortiz</p>
+          <p><strong>Instructor:</strong> julian loaiza</p>
+          <p><strong>Programa:</strong> Análisis y Desarrollo de Software (ADSO)</p>
+          <p><strong>Centro:</strong> Centro de Tecnología de la Manufactura Avanzada</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 2: Introducción -->
+  <section id="introduccion">
+    <h2 class="text-3xl font-bold text-[--sena-dark] mb-6 border-l-4 border-[--sena-green] pl-4">Introducción</h2>
+    <div class="bg-white p-6 rounded-lg shadow space-y-4 text-lg text-gray-700 leading-relaxed">
+      <p>El proceso de verificación y aseguramiento de la calidad (SQA) no solo tiene como objetivo encontrar defectos en el software, sino también generar conocimiento. Cada error encontrado, cada desafío técnico superado y cada decisión de arquitectura tomada, representa una **experiencia de aprendizaje**.</p>
+      <p>Este informe tiene como objetivo "socializar" dichas experiencias, tal como lo solicita la actividad de aprendizaje GA11-220501098-AA2. Para ello, se toma como base la **"Bitácora con los procesos documentados"** (generada en la evidencia GA11-220501098-AA1-EV04), la cual registra los hallazgos y soluciones aplicadas durante el desarrollo del proyecto "SistemaFacturacionPQRS1".</p>
+      <p>A continuación, se presentan las lecciones aprendidas más significativas, vinculando cada hallazgo (defecto) con la **buena práctica de calidad** seleccionada para resolverlo, cumpliendo así con los marcos de trabajo de calidad de software.</p>
+    </div>
+  </section>
+
+  <!-- Sección 3: Informe de Experiencias Aprendidas (Basado en Bitácora) -->
+  <section id="informe">
+    <h2 class="text-3xl font-bold text-[--sena-dark] mb-6 border-l-4 border-[--sena-green] pl-4">Informe de Experiencias Aprendidas</h2>
+    <p class="text-lg text-gray-700 mb-8">Análisis y socialización de las experiencias obtenidas del proceso de verificación (documentadas en la bitácora AA1-EV04).</p>
+
+    <div class="space-y-6">
+      <!-- Experiencia 1 -->
+      <div class="informe-card">
+        <h3 class="flex justify-between items-center">
+          <span>Experiencia 1: Configuración de Entorno (Backend)</span>
+          <span class="text-sm font-medium text-gray-500">Fecha: 24/10/2025</span>
+        </h3>
+        <div class="mb-3">
+          <span class="tag">Backend</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">Configuración</span>
+        </div>
+        <p class="text-gray-700"><strong>Proceso:</strong> Migración de la base de datos en memoria (H2) a una base de datos persistente (MySQL 8).</p>
+        <p class="text-gray-700"><strong>Hallazgo/Defecto:</strong> Se encontró el error `Public Key Retrieval is not allowed` al conectar Spring Boot con MySQL 8.</p>
+        <p class="text-gray-700"><strong>Análisis de la Experiencia (Lección Aprendida):</strong> La configuración de los conectores (JDBC) es tan importante como el código. La solución (añadir `allowPublicKeyRetrieval=true` a la URL de conexión) fue un ajuste de configuración, no de lógica, y requirió investigación documental específica del driver de MySQL. La **buena práctica** seleccionada es documentar siempre la configuración del entorno (`application.properties`) en la bitácora.</p>
+
+        <!-- Sección de Imagen ELIMINADA -->
+      </div>
+
+      <!-- Experiencia 2 -->
+      <div class="informe-card">
+        <h3 class="flex justify-between items-center">
+          <span>Experiencia 2: Sincronización de Capas (Full-Stack)</span>
+          <span class="text-sm font-medium text-gray-500">Fecha: 24/10/2025</span>
+        </h3>
+        <div class="mb-3">
+          <span class="tag">Full-Stack</span>
+          <span class="tag">Refactorización</span>
+          <span class="tag">DTOs</span>
+        </div>
+        <p class="text-gray-700"><strong>Proceso:</strong> Refactorización a arquitectura DTO (Data Transfer Object).</p>
+        <p class="text-gray-700"><strong>Hallazgo/Defecto:** Múltiples errores de compilación `incompatible types` en el `UsuarioController`.</p>
+        <p class="text-gray-700">**Análisis de la Experiencia (Lección Aprendida):** Refactorizar una capa (Controller) exige refactorizar inmediatamente las capas dependientes (Service). Los DTOs son el "contrato" entre el frontend y el backend; el `UsuarioService` debe ser el único responsable de "traducir" entre Entidades y DTOs (mapeo). La **buena práctica** seleccionada es la "Arquitectura Limpia" (separación de responsabilidades).</p>
+
+        <!-- Sección de Imagen ELIMINADA -->
+      </div>
+
+      <!-- Experiencia 3 -->
+      <div class="informe-card">
+        <h3 class="flex justify-between items-center">
+          <span>Experiencia 3: Contexto de Hooks (Frontend)</span>
+          <span class="text-sm font-medium text-gray-500">Fecha: 25/10/2025</span>
+        </h3>
+        <div class="mb-3">
+          <span class="tag">Frontend</span>
+          <span class="tag">React</span>
+          <span class="tag">React Router</span>
+        </div>
+        <p class="text-gray-700"><strong>Proceso:</strong> Implementación de navegación en React (Login, Formularios).</p>
+        <p class="text-gray-700">**Hallazgo/Defecto:** Error en runtime `useNavigate() may be used only in the context of a <Router> component`.</p>
+        <p class="text-gray-700">**Análisis de la Experiencia (Lección Aprendida):** La calidad en React depende de la correcta composición de componentes. Hooks como `useNavigate` o `useParams` requieren un "Proveedor" (`<BrowserRouter>`) en un nivel superior. La **buena práctica** es asegurar la correcta arquitectura de componentes de React, envolviendo la aplicación (`App.js`) en los proveedores necesarios.</p>
+
+        <!-- Sección de Imagen ELIMINADA -->
+      </div>
+
+      <!-- Experiencia 4 -->
+      <div class="informe-card">
+        <h3 class="flex justify-between items-center">
+          <span>Experiencia 4: Manejo de Estado Asíncrono (Frontend)</span>
+          <span class="text-sm font-medium text-gray-500">Fecha: 25/10/2025</span>
+        </h3>
+        <div class="mb-3">
+          <span class="tag">Frontend</span>
+          <span class="tag">Usabilidad (UX)</span>
+          <span class="tag">Calidad</span>
+        </div>
+        <p class="text-gray-700">**Proceso:** Prueba de formularios (Cliente, Producto).</p>
+        <p class="text-gray-700">**Hallazgo/Defecto:** La interfaz no respondía visualmente al hacer clic en "Guardar", creando confusión en el usuario.</p>
+        <p class="text-gray-700">**Análisis de la Experiencia (Lección Aprendida):** Una buena práctica de calidad (Usabilidad) es proveer feedback visual inmediato. Se seleccionó la **buena práctica** de implementar un estado `loading` (con `useState`) para deshabilitar botones y mostrar un `CircularProgress` (spinner) durante las llamadas `fetch` asíncronas.</p>
+
+        <!-- Sección de Imagen ELIMINADA -->
+      </div>
+
+      <!-- Experiencia 5 -->
+      <div class="informe-card">
+        <h3 class="flex justify-between items-center">
+          <span>Experiencia 5: Gestión de Puertos (Despliegue)</span>
+          <span class="text-sm font-medium text-gray-500">Fecha: 25/10/2025</span>
+        </h3>
+        <div class="mb-3">
+          <span class="tag">Backend</span>
+          <span class="tag">Despliegue</span>
+          <span class="tag">Error</span>
+        </div>
+        <p class="text-gray-700">**Proceso:** Intento de inicio de la aplicación Spring Boot.</p>
+        <p class="text-gray-700">**Hallazgo/Defecto:** Error crítico al arrancar: `Web server failed to start. Port 8080 was already in use.`</p>
+        <p class="text-gray-700">**Análisis de la Experiencia (Lección Aprendida):** La **buena práctica** de documentar procesos (PSP) incluye registrar comandos de diagnóstico (`netstat -ano \| findstr ":8080"`) y solución (`taskkill /PID <PID> /F`) para problemas comunes de entorno. Esto ahorra tiempo futuro y forma parte de la gestión de la configuración.</p>
+
+        <!-- Sección de Imagen ELIMINADA -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 4: Conclusiones -->
+  <section id="conclusiones">
+    <h2 class="text-3xl font-bold text-[--sena-dark] mb-6 border-l-4 border-[--sena-green] pl-4">Conclusiones de las Experiencias</h2>
+    <div class="bg-white p-6 rounded-lg shadow space-y-4 text-lg text-gray-700 leading-relaxed">
+      <p>El proceso de verificación y la documentación de experiencias en la bitácora (`AA1-EV04`) han sido fundamentales para la mejora continua del proyecto "SistemaFacturacionPQRS1". La socialización de estas lecciones aprendidas (esta evidencia, `AA2-EV02`) cierra el ciclo de calidad.</p>
+      <ul class="list-disc list-inside ml-4 space-y-2">
+        <li>La **Lección Aprendida** más importante es que la calidad del software no se añade al final, sino que se construye en cada paso: desde la configuración del entorno (Lección 1) y la arquitectura (Lección 2) hasta la experiencia de usuario (Lección 4).</li>
+        <li>La **selección de buenas prácticas** (como DTOs, Inyección por Constructor, Feedback de UX) no debe ser teórica, sino una respuesta directa a los defectos y hallazgos encontrados durante el desarrollo, tal como se documentó en la bitácora.</li>
+        <li>**Documentar los procesos** (la bitácora) es la herramienta más eficaz para reducir la curva de aprendizaje y evitar repetir los mismos errores (ej. `Port 8080 in use`, `incompatible types`), optimizando el Proceso Personal de Desarrollo (PSP).</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="text-center p-6 mt-10 bg-gray-200 text-gray-600 text-sm">
+  <p>Evidencia GA11-220501098-AA2-EV02 · sebastian sanchez ortiz · ADSO</p>
+  <p>Servicio Nacional de Aprendizaje - SENA</p>
+</footer>
+
+<!-- Script de JavaScript para Navegación Activa -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    const observerOptions = {
+      root: null,
+      rootMargin: '-100px 0px -50% 0px',
+      threshold: 0
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const id = entry.target.getAttribute('id');
+        const navLink = document.querySelector(`.nav-link[href="#${id}"]`);
+
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.remove('active');
+          });
+          if (navLink) {
+            navLink.classList.add('active');
+          }
+        } else {
+          if (navLink) {
+            navLink.classList.remove('active');
+          }
+        }
+      });
+    }, observerOptions);
+
+    sections.forEach(section => {
+      observer.observe(section);
+    });
+  });
+</script>
+
+</body>
+</html>
